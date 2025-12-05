@@ -1,0 +1,152 @@
+plugins {
+    id "com.android.application"
+    id 'com.google.gms.google-services' 
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def keystoreProperties = new Properties()
+   def keystorePropertiesFile = rootProject.file('key.properties')
+   if (keystorePropertiesFile.exists()) {
+       keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+   }
+
+// APP VERSION CODE
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+// APP VERSION NAME
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+//  APP PACKAGE NAME
+def flutterAppPackageName = localProperties.getProperty('flutter.appPackageName')
+if (flutterAppPackageName == null) {
+    flutterAppPackageName = 'com.lovoj.lovojpartner'
+}
+// APP MIN SDK VERSION
+def flutterMinSdkVersion = localProperties.getProperty('flutter.minSdkVersion')
+if (flutterMinSdkVersion == null) {
+    flutterMinSdkVersion = 29
+}
+
+// APP TARGET SDK VERSION
+def flutterTargetSdkVersion = localProperties.getProperty('flutter.targetSdkVersion')
+if (flutterTargetSdkVersion == null) {
+    flutterTargetSdkVersion = 35
+}
+// APP COMPILE SDK VERSION
+def flutterCompileSdkVersion = localProperties.getProperty('flutter.compileSdkVersion')
+if (flutterCompileSdkVersion == null) {
+    flutterCompileSdkVersion = 36
+}
+
+android {
+    namespace 'com.lovoj.lovojpartner'
+
+    compileSdk = 36
+    ndkVersion = flutter.ndkVersion
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled true
+
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.compilerArgs.removeAll(['-Werror'])
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    compileSdkPreview = null
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+
+    defaultConfig {
+        
+        applicationId 'com.lovoj.lovojpartner'
+
+        minSdk = 28
+        targetSdk = 36
+        versionCode = flutterVersionCode.toInteger()
+        versionName = flutterVersionName
+        multiDexEnabled = true
+        
+        // Add SQLite support
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+        }
+      
+    }
+    signingConfigs {
+       release {
+           keyAlias keystoreProperties['keyAlias']
+           keyPassword keystoreProperties['keyPassword']
+           storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+           storePassword keystoreProperties['storePassword']
+       }
+   }
+
+    buildTypes {
+          release {
+
+        debuggable false
+        shrinkResources true
+            minifyEnabled true
+        signingConfig signingConfigs.release
+        ndk {
+                abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
+            }
+    }
+    debug {
+
+        debuggable true
+        shrinkResources true
+        minifyEnabled true
+        signingConfig signingConfigs.debug
+        ndk {
+                abiFilters 'armeabi-v7a','arm64-v8a','x86','x86_64'
+            }
+        }
+    }
+     androidResources {
+        noCompress 'filamat', 'ktx'
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+
+
+dependencies {
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'com.otaliastudios:transcoder:0.10.5'
+    implementation platform("com.google.firebase:firebase-bom:32.8.1")
+    implementation "com.google.firebase:firebase-analytics"
+    
+    // Add Android media dependencies
+    implementation "androidx.media:media:1.6.0"
+    implementation "androidx.media3:media3-common:1.2.1"
+    implementation "androidx.media3:media3-exoplayer:1.2.1"
+}

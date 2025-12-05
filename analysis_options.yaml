@@ -1,0 +1,49 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - test/resources/*
+    - test/resources/unused_files_analyzer/**
+    - test/resources/unused_l10n_analyzer/**
+    - test/resources/unused_code_analyzer/generated/**
+    - test/resources/unnecessary_nullable_analyzer/generated/**
+    - test/resources/file_path_folder/**
+    - test/**/examples/**
+  errors:
+    unused_import: warning
+    must_be_immutable: ignore
+    invalid_use_of_visible_for_testing_member: ignore
+    invalid_use_of_protected_member: ignore
+
+linter:
+  rules:
+    avoid_print: false
+    prefer_const_constructors_in_immutables: false
+    prefer_const_constructors: false
+    prefer_const_literals_to_create_immutables: false
+    prefer_final_fields: false
+    unnecessary_breaks: false
+    use_key_in_widget_constructors: false
+    avoid_null_checks_in_equality_operators: true
+    no_leading_underscores_for_local_identifiers: false
+    sized_box_for_whitespace: false
+    sized_box_shrink_expand: false
+    use_colored_box: false
+    use_full_hex_values_for_flutter_colors: false
+    use_super_parameters: false
+    avoid_unnecessary_containers: false
+    unnecessary_new: false
+    camel_case_extensions: false
+    camel_case_types: false
+    depend_on_referenced_packages: false
+    annotate_overrides: false
+    avoid_single_cascade_in_expression_statements: false
+    overridden_fields: false
+    prefer_const_declarations: false
+    file_names: ignore
+    public_member_api_docs: false
+    sort_constructors_first: false
+    avoid_unused_constructor_parameters: false
+    deprecated_member_use_from_same_package: false
+    deprecated_consistency: false
+    non_nullable_equals_parameter: false

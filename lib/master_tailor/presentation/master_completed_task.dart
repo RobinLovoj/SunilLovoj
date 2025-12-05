@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lovoj/app/aap_widgets/app_refresh_indicator/liquid_refresh_widget.dart';
+import 'package:lovoj/app/aap_widgets/reusable_circularprogress/reusable_circularprogress.dart';
+import 'package:lovoj/app/aap_widgets/reusable_text/reusable_text.dart';
+import 'package:lovoj/app/aap_widgets/skelton_effect/skelton_effect.dart';
+import 'package:lovoj/app/app_color/app_color.dart';
+import 'package:lovoj/app/service_locator/service_locator.dart';
+import 'package:lovoj/master_tailor/bloc/master_tailor_bloc.dart';
+import 'package:lovoj/master_tailor/bloc/master_tailor_state.dart';
+import 'package:lovoj/master_tailor/model/master_tailor_orders_model.dart';
+import 'package:lovoj/master_tailor/model/master_tailor_task_response_model.dart';
+import 'package:lovoj/master_tailor/widget/master_tailor_card.dart';
+
+class MasterTailorCompletedTasks extends HookWidget {
+  MasterTailorCompletedTasks({
+    required this.controller,
+    required this.oflineTasks,
+    required this.onRefresh,
+  });
+  final ScrollController controller;
+  final List<MasterTailorMyOrder> oflineTasks;
+  final Future<void> Function() onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocConsumer<MasterTailorBloc, MasterTailorState>(
+      listener: (context, state) {},
+      builder: (context, state) {
+        return Container(
+          padding: EdgeInsets.symmetric(vertical: 2.h),
+          child: LiquidPullToRefresh(
+            color: AppColor.pinkButton,
+            onRefresh: onRefresh,
+            child: SingleChildScrollView(
+              controller: controller,
+              physics: RangeMaintainingScrollPhysics(),
+              child: state is MasterTailorLoadingState
+                  ? ListView.separated(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return MasterCardSkeltonLoading();
+                      },
+                      separatorBuilder: (context, index) => SizedBox(
+                        height: 20.h,
+                      ),
+                      itemCount: 5,
+                    )
+                  : Column(
+                      children: [
+                        oflineTasks.any((e) =>
+                                (e.productData?.length ?? 0) > 0 &&
+                                e.productData!.where((p) => p.productData != null && p.productData!.id != null).length >
+                                    0)
+                            ? ListView.separated(
+                                itemCount: oflineTasks.length,
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                addRepaintBoundaries: false,
+                                padding: EdgeInsets.zero,
+                                separatorBuilder: (context, index) => SizedBox(
+                                  height: 0.h,
+                                ),
+                                itemBuilder: (context, index) {
+                                  var _item = oflineTasks[index];
+                                  var _pI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!
+                                          .indexWhere((e) => e.productData != null && e.productData!.id != null)
+                                      : -1;
+                                  var _mI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!.indexWhere((e) =>
+                                          e.measurementData != null &&
+                                          e.measurementData!.mesurments != null &&
+                                          e.measurementData!.mesurments!.isNotEmpty)
+                                      : -1;
+                                  var _sI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!.indexWhere((e) =>
+                                          e.specialInstructionData != null &&
+                                          e.specialInstructionData!.specialInstructions != null &&
+                                          e.specialInstructionData!.specialInstructions!.isNotEmpty)
+                                      : -1;
+                                  var _cI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!.indexWhere((e) => e.contrastsData != null)
+                                      : -1;
+                                  var _bI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!.indexWhere((e) => (e.billingData?.length ?? 0) > 0)
+                                      : -1;
+                                  var _oI = _item.productData != null && _item.productData!.isNotEmpty
+                                      ? _item.productData!.indexWhere((e) => e.orderInfo != null)
+                                      : -1;
+                                  return _pI != -1 &&
+                                          _item.productData != null &&
+                                          _item.productData!.isNotEmpty &&
+                                          _item.productData![_pI].productData != null &&
+                                          _item.productData![_pI].productData != null
+                                      ? HookBuilder(builder: (context) {
+                                          final bloc = sl<MasterTailorBloc>();
+                                          return Container(
+                                            width: double.maxFinite,
+                                            child: MasterTailorCard(
+                                              index: index,
+                                              obj: oflineTasks[index]
+                                                  .productData!
+                                                  .map((e) => IneNotAssignedProductDatum.fromJson(e.toJson()))
+                                                  .toList(),
+                                              item: _pI != -1 && _item.productData![_pI].productData != null
+                                                  ? ProductData.fromJson(_item.productData![_pI].productData!.toJson())
+                                                  : ProductData(),
+                                              billingData: _bI != -1 && _item.productData![_bI].billingData != null
+                                                  ? (BillingData.fromJson(
+                                                      _item.productData![_bI].billingData!.firstOrNull?.toJson() ?? {}))
+                                                  : BillingData(),
+                                              contrastData: _cI != -1 && _item.productData![_cI].contrastsData != null
+                                                  ? (ContrastsData.fromJson(
+                                                      _item.productData![_cI].contrastsData!.toJson()))
+                                                  : ContrastsData(),
+                                              bloc: bloc,
+                                              measurement: _mI != -1 && _item.productData![_mI].measurementData != null
+                                                  ? Data.fromJson(_item.productData![_mI].measurementData!.toJson())
+                                                  : Data(),
+                                              speacialInstruction:
+                                                  _sI != -1 && _item.productData![_sI].specialInstructionData != null
+                                                      ? Data.fromJson(
+                                                          _item.productData![_sI].specialInstructionData!.toJson())
+                                                      : Data(),
+                                              orderInfo: _oI != -1
+                                                  ? (OrderInfo.fromJson(_item.productData![_oI].orderInfo!.toJson()))
+                                                  : OrderInfo(),
+                                              productId: _item.productData![_pI].productData?.id ?? '',
+                                              isAvailable: false,
+                                              isOnProgress: false,
+                                            ),
+                                          );
+                                        })
+                                      : SizedBox.shrink();
+                                },
+                              )
+                            : SizedBox.shrink(),
+                        oflineTasks.isEmpty ||
+                                !oflineTasks.any((e) =>
+                                    (e.productData?.length ?? 0) > 0 &&
+                                    e.productData!
+                                            .where((p) => p.productData != null && p.productData!.id != null)
+                                            .length >
+                                        0)
+                            ? Center(
+                                child: ReusableText(
+                                  text: "You haven't Completed any Task Yet!",
+                                  fontSize: 14.sp,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              )
+                            : SizedBox.shrink(),
+                        state is MasterLoadingMoreState
+                            ? Center(
+                                child: ReusableCircularProgress.loadMoreIndicator(),
+                              )
+                            : SizedBox.shrink(),
+                        SizedBox(
+                          height: 40.h,
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,0 +1,23 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:lovoj/app/aap_widgets/app_back_button/back_button.dart';
+import 'package:lovoj/app/app_color/app_color.dart';
+import 'package:lovoj/home/widgets/custom_carosel.dart';
+import 'package:shimmer/shimmer.dart';
+
+part './effects/category_loading_skelton.dart';
+part './effects/category_selection_skeleton.dart';
+part './effects/customer_list_skeleton.dart';
+part './effects/home_banner_skeleton.dart';
+part './effects/image_sekeleton.dart';
+part './effects/my_order_skelton.dart';
+part './effects/quick_order_measurement_skeleton.dart';
+part './effects/quick_order_skeleton.dart';
+part './effects/shop_product_skeleton.dart';
+part './effects/worker_sekelton.dart';
+part './effects/cutter_card_sekelton.dart';
+part './effects/my_order_skeleton.dart';
+part './effects/master_card_skelton.dart';
+part './effects/home_page_card_skeleton.dart';
+part './effects/product_search_skelton.dart';

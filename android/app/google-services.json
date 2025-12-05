@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1076057185356",
+    "project_id": "lovoj-business-app",
+    "storage_bucket": "lovoj-business-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1076057185356:android:fd5cf777cf080fb21468e9",
+        "android_client_info": {
+          "package_name": "com.lovoj.lovojpartner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRrwsRjasrNvIgvOSKVP2A-5g0psNKI1k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

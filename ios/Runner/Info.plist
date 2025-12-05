@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Lovoj Business</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>hi</string>
+		<string>ar</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>id</string>
+		<string>it</string>
+		<string>ja</string>
+		<string>mr</string>
+		<string>ko</string>
+		<string>es</string>
+		<string>ta</string>
+		<string>te</string>
+		<string>tr</string>
+		<string>ru</string>
+		<string>pt</string>
+		<string>vi</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>Lovoj Business</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>CFBundleURLName</key>
+			<string>com.lovoj.lovojpartner</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lovojb2b</string>
+				<string>lovojb2b.onelink.me</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>https</string>
+		<string>sms</string>
+		<string>tel</string>
+		<string>lovojb2b.onelink.me</string>
+		<string>lovojb2b</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
+	<key>FLTEnableWideGamut</key>
+	<true/>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Allow Apple Music Library Permission to Get Apple Musics For Short Videos Music Assets.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Allow Camera Access to Profile Picture or Fabric Picture</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Allow Contact Read Permission to use Customer Contacts details from your device to fill Customer Details during Quick Order.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Allow Location Permission to Fetch you Current Location and Address for Pre-filling your Address while Editing Profile</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Allow Location Permission to Fetch you Current Location and Address for Pre-filling your Address while Editing Profile</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Allow Location Permission to Fetch you Current Location and Address for Pre-filling your Address while Editing Profile</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Allow Microphone Permission To Record Audio while giving Special Instructions during Quick Order</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Allow Photo Library Permission to Save Posts and Videos Assets to Library.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow Photo Library Permission To Select Profile Picture from Photo Gallery or Fabric Picture From Gallery</string>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+		<string>location</string>
+	</array>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIImageName</key>
+		<string>LaunchScreen</string>
+	</dict>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+	<key>UIRequiresFullScreen</key>
+	<true/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UISupportsDocumentBrowser</key>
+	<true/>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>io.flutter.embedded_views_preview</key>
+	<true/>
+</dict>
+</plist>

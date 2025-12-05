@@ -1,0 +1,17 @@
+# 
+git_url("https://github.com/Swatilovoj/ios-certificates.git")
+ 
+storage_mode("git")
+git_branch("master")
+ 
+type("appstore") 
+ 
+app_identifier(["com.lovoj.lovojpartner","com.lovoj.lovojpartner.OneSignalNotificationServiceExtension"])
+username("lovojtech@gmail.com") 
+ 
+# Use App Store Connect API Key for authentication
+# The actual values will be passed from environment variables in the workflow
+api_key_path(ENV["FASTLANE_API_KEY_PATH"])
+ 
+# Optional: Uncomment if you need to set this explicitly
+# readonly(true) # Only fetch, don't create new profiles/certs
